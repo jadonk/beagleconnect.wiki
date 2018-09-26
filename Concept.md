@@ -1,4 +1,7 @@
 ## Concept
+* For Linux nerds: think of it as an 802.15.4-based Greybus (instead of Unipro as used by Project Ara)
+
+## Architecture
 * A Cape, PocketCape or Launchpad connects a CC1310 to a Beagle or other Linux host
    * Provides long-range, low-power wireless communications
 * A BeagleDust board with a CC1310 is powered by a battery (coin cell or JST connector) or USB connector
