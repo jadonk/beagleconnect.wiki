@@ -1,5 +1,6 @@
 ## Concept
-* For Linux nerds: think of it as an 802.15.4-based Greybus (instead of Unipro as used by Project Ara)
+* For Linux nerds: think of it as an 802.15.4-based Greybus (instead of Unipro as used by Project Ara), where every BeagleDust board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them.
+* For MCU folks: think of it as a Firmata-style firmware load that exposes the interfaces for remote access over a secured wireless network. 
 
 ## Architecture
 * A Cape, PocketCape or Launchpad connects a CC1310 to a Beagle or other Linux host
