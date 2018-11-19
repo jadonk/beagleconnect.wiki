@@ -26,7 +26,7 @@ You can see the pin numbers at http://www.tag-connect.com/Materials/TC2030-IDC.p
 
 (may just use TI's goverment sample codes and images to test. And ofcaurse you can debug and emulate your code in CCS)
 
-#Step6:Open your "SmartRF Flash Programmer 2" and find your ".out" file generated in Stpe5.
+# Step6:Open your "SmartRF Flash Programmer 2" and find your ".out" file generated in Stpe5.
 
 (Select: Erase-->Program-->Verify; and flash your ".out" file into CC1310F128)
 	Note: if the JTAG or program IF showed "locked" in "Programmer 2"
