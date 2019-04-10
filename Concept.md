@@ -1,5 +1,5 @@
 ## Concept
-* For Linux nerds: think of it as an 802.15.4-based Greybus (instead of Unipro as used by Project Ara), where every BeagleDust board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them.
+* For Linux nerds: think of it as an 802.15.4-based Greybus (instead of Unipro as used by Project Ara), where every BeagleDust board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
 * For MCU folks: think of it as a Firmata-style firmware load that exposes the interfaces for remote access over a secured wireless network. 
 
 ## Architecture
