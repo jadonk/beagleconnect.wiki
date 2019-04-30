@@ -21,7 +21,7 @@
 
 ## Development platform
 * Linux machine
-* 2x [CC1312 Launchpad](http://www.ti.com/tool/LAUNCHXL-CC1312R1)
+* 2x [CC1352 Launchpad](http://www.ti.com/tool/launchxl-cc1352r1)
 * [Click BoosterPack 2](https://www.mikroe.com/click-booster-pack-2)
 
 ## To do items:
