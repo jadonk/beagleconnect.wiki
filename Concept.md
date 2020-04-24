@@ -1,3 +1,8 @@
+# BeagleConnect
+The purpose of BeagleConnect is to eliminate the need to write software to connect to a massive library of [sensors](https://en.wikipedia.org/wiki/Sensor), [actuators](https://en.wikipedia.org/wiki/Actuator) and [indicators](https://en.wikipedia.org/wiki/Indicator_(distance_amplifying_instrument)). These are the tools used to automate things in [mechatronics](https://en.wikipedia.org/wiki/Mechatronics).
+
+BeagleConnect uses the collaboratively developed Linux kernel to contain the intelligence required to speak to these devices (sensors, actuators, and indicators), rather than relying on writing code on a microcontroller specific to these devices. Some existing solutions rely on large libraries of microcontroller code, but the integration of communications, maintenance of the library with a limited set of developer resources and other constraints to be explained later make those other solutions less suitable for rapid prototyping than BeagleConnect.
+
 ## Concept
 * For Linux nerds: think of it as an 802.15.4-based Greybus (instead of Unipro as used by Project Ara), where every BeagleDust board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
 * For MCU folks: think of it as a Firmata-style firmware load that exposes the interfaces for remote access over a secured wireless network. 
