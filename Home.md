@@ -1,1 +1,1 @@
-Welcome to the beagledust wiki!
+Welcome to the BeagleConnect wiki!
