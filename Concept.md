@@ -28,12 +28,16 @@ Linux presents these devices abstractly in ways that are self-descriptive. Add a
 *Bottom line*: For hundreds of devices, users won't have to write a single line of code to add them their systems. The automation code they do write can be extremely simple, done with graphical tools or in any language they want. Maintenance of the code is centralized in a small reusable set of microcontroller firmware and the Linux kernel, which is highly peer reviewed under a [highly-regarded governance model](https://wiki.p2pfoundation.net/Linux_-_Governance).
 
 ## On-going maintenance
-Because there isn't code specific to any given network-of-devices configuration, we can all leverage the same software code base. This means that when someone fixes an issue in either BeagleConnect firmware or the Linux kernel, you benefit from the fixes. Additionally, we will maintain stable branches of BeagleConnect firmware and provide mechanisms for updating BeagleConnect hardware. With a single, relatively small firmware load, the potential for bugs is kept low. With large user base, the potential for discovering and resolving bugs is high.
-
-The source for BeagleConnect firmware is also submitted to the [Zephyr Project](https://www.zephyrproject.org/) upstream, further increasing the user base.
+Because there isn't code specific to any given network-of-devices configuration, we can all leverage the same software code base. This means that when someone fixes an issue in either BeagleConnect firmware or the Linux kernel, you benefit from the fixes. The source for BeagleConnect firmware is also submitted to the [Zephyr Project](https://www.zephyrproject.org/) upstream, further increasing the user base. Additionally, we will maintain stable branches of the software and provide mechanisms for updating firmware on BeagleConnect hardware. With a single, relatively small firmware load, the potential for bugs is kept low. With large user base, the potential for discovering and resolving bugs is high.
 
 ## Rapid prototyping without wiring
-BeagleConnect utilizes the [mikroBUS standard](https://elinux.org/Mikrobus).
+BeagleConnect utilizes the [mikroBUS standard](https://elinux.org/Mikrobus). The mikroBUS standard interface is flexible enough for almost any typical sensor or indicator with hundreds of devices available.
+
+## Long-range, low-power wireless
+BeagleConnect wireless hardware is built around a [TI CC1352](http://www.ti.com/product/CC1352R)
+
+## Full customization possible
+BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/) and [open source software](https://en.wikipedia.org/wiki/Open-source_software), making it possible to optimize hardware and software implementations and sourcing to meet end-product requirements. BeagleConnect is meant to enable rapid-prototyping and not to necessarily satisfy any particular end-product's requirements.
 
 # Technical approach
 
