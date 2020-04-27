@@ -1,6 +1,20 @@
 # BeagleConnect
 The purpose of BeagleConnect is to eliminate the need to write software to connect to a massive library of [sensors](https://en.wikipedia.org/wiki/Sensor), [actuators](https://en.wikipedia.org/wiki/Actuator) and [indicators](https://en.wikipedia.org/wiki/Indicator_(distance_amplifying_instrument)). These are the tools used to automate things in [mechatronics](https://en.wikipedia.org/wiki/Mechatronics) and [IoT](https://en.wikipedia.org/wiki/Internet_of_things).
 
+BeagleConnect solves:
+* The need to write software to add a large set of diverse devices to your system,
+* The need to maintain the software with security updates,
+* The need to rapidly prototype using off-the-shelf software and hardware without wiring,
+* The need to connect to devices using long-range, low-power wireless, and
+* The need to produce high-volume custom hardware cost-optimized for your requirements.
+
+The minimally viable BeagleConnect development release:
+* Supports at least 100 mikroBUS-based Click boards from Mikroelectronika,
+* Works with BLE-enabled Linux computers at 2.4GHz, and
+* Works on long-range sub-GHz at 500m with data rates of 1kbps.
+
+Future releases will be collaborated with the community, evolve dynamically, and contain additional functionality.
+
 _Aside_: The term BeagleConnect refers to a particular board as well as a family of boards, a collection of Linux kernel drivers, microcontroller firmware, communication protocol, and system-level integration to automation software tools. More specific terms will be applied in the architecture details. The term is meant to represent the experience to be introduced to users through the initial BeagleConnect board.
 
 ## What is different about how BeagleConnect solves IoT?
@@ -11,9 +25,9 @@ Linux presents these devices abstractly in ways that are self-descriptive. Add a
 
 *Bottom line*: For hundreds of devices, users won't have to write a single line of code to add them their systems. The automation code they do write can be extremely simple, done with graphical tools or in any language they want. Maintenance of the code is centralized in a small reusable set of microcontroller firmware and the Linux kernel, which is highly peer reviewed under a [highly-regarded governance model](https://wiki.p2pfoundation.net/Linux_-_Governance).
 
-## How does this work?
-* For Linux nerds: Think of BeagleConect as an [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
-* For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network.
+## How does this work from a high-level technically?
+* For Linux nerds: Think of BeagleConnect as an [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
+* For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network. However, instead of using host software that knows how to speak the Firmata protocol, the Linux kernel speaks the slightly similar Greybus protocol to the MCU and exposes the device generically to users using a Linux kernel driver. Further, the Greybus protocol is spoken over [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) on [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4).
 
 ## Architecture
 * A Cape, PocketCape or Launchpad connects a CC1310 to a Beagle or other Linux host
