@@ -10,13 +10,17 @@ BeagleConnect solves:
 
 The minimally viable BeagleConnect development release:
 * Supports at least 100 mikroBUS-based Click boards from Mikroelectronika,
-* Works with BLE-enabled Linux computers at 2.4GHz, and
-* Works on long-range sub-GHz at 500m with data rates of 1kbps.
+* Works with BLE-enabled Linux computers at 2.4GHz,
+* Works on long-range sub-GHz at 500m with data rates of 1kbps, and
+* Comprises of low-cost BeagleBoard.org Linux SBC, a BeagleConnect gateway, and at least 10 BeagleConnect device nodes each supporting 2 add-on devices.
 
-Future releases will be collaborated with the community, evolve dynamically, and contain additional functionality.
+A wireless BeagleConnect board for adding a new device node is targeted to cost under US$10.
+
+Future releases will be collaborated with the community, evolve dynamically, and contain additional functionality. The goal is to support over 500 add-on devices within the first year after the development release.
 
 _Aside_: The term BeagleConnect refers to a particular board as well as a family of boards, a collection of Linux kernel drivers, microcontroller firmware, communication protocol, and system-level integration to automation software tools. More specific terms will be applied in the architecture details. The term is meant to represent the experience to be introduced to users through the initial BeagleConnect board.
 
+## BeagleConnect wireless board prototype rev B
 ![BeagleConnect rev B prototype](https://github.com/jadonk/beagleconnect/blob/master/docs/MVIMG_20200410_095337.jpg?raw=true)
 
 # What is new?
