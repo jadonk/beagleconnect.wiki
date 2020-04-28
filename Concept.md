@@ -17,6 +17,8 @@ Future releases will be collaborated with the community, evolve dynamically, and
 
 _Aside_: The term BeagleConnect refers to a particular board as well as a family of boards, a collection of Linux kernel drivers, microcontroller firmware, communication protocol, and system-level integration to automation software tools. More specific terms will be applied in the architecture details. The term is meant to represent the experience to be introduced to users through the initial BeagleConnect board.
 
+
+
 # What is new?
 BeagleConnect solves IoT in a different and better way than any previous solution.
 
