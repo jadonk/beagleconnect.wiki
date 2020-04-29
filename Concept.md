@@ -57,6 +57,14 @@ BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/)
 
 # Usage and development
 
+## 
+
+![Provisioning Step 1](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep1.PNG?raw=true)
+
+![Provisioning Step 2](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep2.PNG?raw=true)
+
+![Provisioning Step 3](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep3.PNG?raw=true)
+
 ## Components
 * Host-side: BeagleConnect board connects a CC1352 to a Beagle or other Linux host over USB to serial
    * Provides long-range, low-power wireless communications
