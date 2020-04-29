@@ -57,13 +57,19 @@ BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/)
 
 # Usage and development
 
-## 
+## BeagleConnect user experience
 
+### BeagleConnect host and device
 ![Provisioning Step 1](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep1.PNG?raw=true)
+Log into a host system running Linux that is BeagleConnect enabled and have a BeagleConnect device with sensors on it.
 
+### Connect host and device
 ![Provisioning Step 2](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep2.PNG?raw=true)
+Initiate a connection between the host and devices by pressing the discovery button.
 
+### Device data shows up as files
 ![Provisioning Step 3](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep3.PNG?raw=true)
+New streams of self-describing data shows up on the host system using native device drivers.
 
 ## Components
 * Host-side: BeagleConnect board connects a CC1352 to a Beagle or other Linux host over USB to serial
