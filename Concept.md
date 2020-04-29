@@ -51,29 +51,36 @@ BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/)
 * For Linux nerds: Think of BeagleConnect as an [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
 * For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network. However, instead of using host software that knows how to speak the Firmata protocol, the Linux kernel speaks the slightly similar Greybus protocol to the MCU and exposes the device generically to users using a Linux kernel driver. Further, the Greybus protocol is spoken over [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) on [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4).
 
-## Architecture
-* A Cape, PocketCape or Launchpad connects a CC1310 to a Beagle or other Linux host
+## Software architecture
+
+# Usage and development
+
+## Components
+* Host-side: BeagleConnect board connects a CC1352 to a Beagle or other Linux host over USB to serial
    * Provides long-range, low-power wireless communications
-* A BeagleDust board with a CC1310 is powered by a battery (coin cell or JST connector) or USB connector
-   * Provides 2 mikroBus connectors for connecting [Click Boards](https://bbb.io/click)
-* Standard firmware on the host-side and target-side CC1310s transport the standard busses
+* Device-side: BeagleConnect board with a CC1352 is powered by a battery (coin cell or JST connector) or USB connector
+   * Provides 2 mikroBUS connectors for connecting any of hundreds of [Click Board](https://bbb.io/click) mikroBUS add-on devices
+* Standard firmware on the host-side and target-side CC1352s transport the standard busses
    * Paired with a Linux kernel driver
    * Provides new Linux host controllers for SPI, I2C, UART, PWM, ADC, and GPIO with interrupts
-* Two-phase provisioning
-   * Add a new BeagleDust to the network -- the host controller drivers and userspace interfaces get exposed
-   * Add a supported Click Board to a BeagleDust on the network -- userspace drivers are replaced by kernel drivers for the particular Click Board
+* Two-step provisioning
+   * Enter provisioning mode by pressing the button on the host-side BeagleConnect
+   * Press the button on any powered device-side BeagleConnect to add it to the network
+      * The device interfaces get exposed to the host via Greybus BRIDGED_PHY protocol
+      * The I2C bus is probed for a an identifier EEPROM and appropriate device drivers are loaded on the host
+      * Unsupported Click Boards connected are exposed via userspace drivers on the host for development
 
 ### What's different
 * No microcontroller code development is required by users
-* Userspace drivers makes rapid prototyping really easy
+* Userspace drivers make rapid prototyping really easy
 * Kernel drivers makes the support code collaborative parts of the Linux kernel, rather than cut-and-paste
 
 ## Development platform
 * Linux machine
-* 2x [CC1352 Launchpad](http://www.ti.com/tool/launchxl-cc1352r1)
+* 2x [CC1352R Launchpad](http://www.ti.com/tool/launchxl-cc1352r1)
 * [Click BoosterPack 2](https://www.mikroe.com/click-booster-pack-2)
 
-## To do items:
+## TODO items
 * Linux kernel driver
 * Provisioning
    * Kconfig and what-not for adding a new BeagleDust to the network
@@ -85,12 +92,13 @@ BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/)
 * BeagleDust System Reference Manual and FAQs
 
 ## Associated pre-work
-* Click Board support for node-red can be executed with native connections on PocketBeagle and BeagleBone Black with mikroBus Cape
+* Click Board support for Node-RED can be executed with native connections on PocketBeagle+TechLab and BeagleBone Black with mikroBUS Cape
    * Device tree fragments and driver updates can be provided via https://bbb.io/click
-* The Kconfig style provisioning can be implemented for those solutions, which will require a reboot. We need to centralize edits to /boot/uEnv.txt to be programmatic. As I think through this, I don't think BeagleDust is impacted, because the greybus-style discovery along with Cape/PocketCape EEPROMS will eliminate any need to edit /boot/uEnv.txt.
+* The Kconfig style provisioning can be implemented for those solutions, which will require a reboot. We need to centralize edits to /boot/uEnv.txt to be programmatic. As I think through this, I don't think BeagleConnect is impacted, because the Greybus-style discovery along with Click EEPROMS will eliminate any need to edit /boot/uEnv.txt.
 
 ## User experience concerns
 * Make sure no reboots are required
-   * Cape/PocketCape EEPROMs should trigger loading whatever drivers are needed and provisioning should load any new drivers
-   * Userspace (spidev, etc.) drivers should unload cleanly when 2nd phase provisioning is completed
+* Plugging BeagleConnect into host should trigger host configuration
+* Click EEPROMs should trigger loading whatever drivers are needed and provisioning should load any new drivers
+* Userspace (spidev, etc.) drivers should unload cleanly when 2nd phase provisioning is completed
 
