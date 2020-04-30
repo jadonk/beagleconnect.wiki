@@ -50,7 +50,8 @@ BeagleConnect is:
 * Built with fully open source software with submissions to mainline Linux and Zephyr repositories to aide in support and porting,
 * Built with fully open source and non-restrictive hardware design including schematic, bill-of-materials, layout, and manufacturing files (with only the BeagleBoard.org logo removed due to licensing restrictions of our brand),
 * Built with parts where at least a compatible part is available from worldwide distributors in any quantity,
-* Built with design and manufacturing partners able to help scale derivative designs, and
+* Built with design and manufacturing partners able to help scale derivative designs,
+* Based on a security model using public/private keypairs that can be replaced to secure your own network, and
 * Fully FCC/CE certified.
 
 # Usage and development
