@@ -58,9 +58,9 @@ BeagleConnect is:
 
 ## BeagleConnect user experience
 
-### BeagleConnect host and device
+### Enable a Linux host with BeagleConnect
 ![Provisioning Step 1](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep1.PNG?raw=true)
-Log into a host system running Linux that is BeagleConnect enabled and have a BeagleConnect device with sensors on it.
+Log into a host system running Linux that is BeagleConnect enabled. Enable a Linux host with BeagleConnect by plugging a BeagleConnect board into it's USB port. You'll also want to have another BeagleConnect board with a sensor, actuator or indicator device on it.
 
 TODO: Currently the host is shown to be a PocketBeagle with a cape, but should likely be a different SBC with a BeagleConnect board connected over USB.
 
