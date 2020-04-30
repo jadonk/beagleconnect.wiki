@@ -108,6 +108,7 @@ BeagleConnect uses Greybus and updated Click Boards with identifiers to eliminat
 * For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network. However, instead of using host software that knows how to speak the Firmata protocol, the Linux kernel speaks the slightly similar Greybus protocol to the MCU and exposes the device generically to users using a Linux kernel driver. Further, the Greybus protocol is spoken over [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) on [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4).
 
 ## Software architecture
+* 802.15.4 provides the 
 
 ## TODO items
 * Linux kernel driver
