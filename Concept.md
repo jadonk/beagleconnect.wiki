@@ -40,17 +40,17 @@ Because there isn't code specific to any given network-of-devices configuration,
 BeagleConnect utilizes the [mikroBUS standard](https://elinux.org/Mikrobus). The mikroBUS standard interface is flexible enough for almost any typical sensor or indicator with hundreds of devices available.
 
 ## Long-range, low-power wireless
-BeagleConnect wireless hardware is built around a [TI CC1352](http://www.ti.com/product/CC1352R)
+BeagleConnect wireless hardware is built around a [TI CC1352](http://www.ti.com/product/CC1352R) with TODO benefits.
 
 ## Full customization possible
 BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/) and [open source software](https://en.wikipedia.org/wiki/Open-source_software), making it possible to optimize hardware and software implementations and sourcing to meet end-product requirements. BeagleConnect is meant to enable rapid-prototyping and not to necessarily satisfy any particular end-product's requirements.
 
 # Technical approach
-
 ![Software Proposition](https://github.com/jadonk/beagleconnect/blob/master/docs/SoftwareProp.PNG?raw=true)
+BeagleConnect uses Greybus and updated Click Boards with identifiers to eliminate the need to add manually configure devices added onto the Linux system.
 
 ## High-level
-* For Linux nerds: Think of BeagleConnect as an [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
+* For Linux nerds: Think of BeagleConnect as [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
 * For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network. However, instead of using host software that knows how to speak the Firmata protocol, the Linux kernel speaks the slightly similar Greybus protocol to the MCU and exposes the device generically to users using a Linux kernel driver. Further, the Greybus protocol is spoken over [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) on [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4).
 
 ## Software architecture
