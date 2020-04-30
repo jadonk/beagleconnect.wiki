@@ -43,17 +43,15 @@ BeagleConnect utilizes the [mikroBUS standard](https://elinux.org/Mikrobus). The
 BeagleConnect wireless hardware is built around a [TI CC1352](http://www.ti.com/product/CC1352R) with TODO benefits.
 
 ## Full customization possible
-BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/) and [open source software](https://en.wikipedia.org/wiki/Open-source_software), making it possible to optimize hardware and software implementations and sourcing to meet end-product requirements. BeagleConnect is meant to enable rapid-prototyping and not to necessarily satisfy any particular end-product's requirements.
+BeagleConnect utilizes [open source hardware](https://www.oshwa.org/definition/) and [open source software](https://en.wikipedia.org/wiki/Open-source_software), making it possible to optimize hardware and software implementations and sourcing to meet end-product requirements. BeagleConnect is meant to enable rapid-prototyping and not to necessarily satisfy any particular end-product's requirements, but with full considerations for go-to-market needs.
 
-# Technical approach
-![Software Proposition](https://github.com/jadonk/beagleconnect/blob/master/docs/SoftwareProp.PNG?raw=true)
-BeagleConnect uses Greybus and updated Click Boards with identifiers to eliminate the need to add manually configure devices added onto the Linux system.
-
-## High-level
-* For Linux nerds: Think of BeagleConnect as [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
-* For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network. However, instead of using host software that knows how to speak the Firmata protocol, the Linux kernel speaks the slightly similar Greybus protocol to the MCU and exposes the device generically to users using a Linux kernel driver. Further, the Greybus protocol is spoken over [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) on [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4).
-
-## Software architecture
+BeagleConnect is:
+* Available for at least 10 years,
+* Built with fully open source software with submissions to mainline Linux and Zephyr repositories to aide in support and porting,
+* Built with fully open source and non-restrictive hardware design including schematic, bill-of-materials, layout, and manufacturing files (with only the BeagleBoard.org logo removed due to licensing restrictions of our brand),
+* Built with parts where at least a compatible part is available from worldwide distributors in any quantity,
+* Built with design and manufacturing partners able to help scale derivative designs, and
+* Fully FCC/CE certified.
 
 # Usage and development
 
@@ -63,13 +61,17 @@ BeagleConnect uses Greybus and updated Click Boards with identifiers to eliminat
 ![Provisioning Step 1](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep1.PNG?raw=true)
 Log into a host system running Linux that is BeagleConnect enabled and have a BeagleConnect device with sensors on it.
 
+TODO: Currently the host is shown to be a PocketBeagle with a cape, but should likely be a different SBC with a BeagleConnect board connected over USB.
+
+TODO: Currently the device is shown to be a Sensortag, but should likely be shown as a BeagleConnect with a Click Board device on it and a battery.
+
 ### Connect host and device
 ![Provisioning Step 2](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep2.PNG?raw=true)
-Initiate a connection between the host and devices by pressing the discovery button.
+Initiate a connection between the host and devices by pressing the discovery button(s).
 
 ### Device data shows up as files
 ![Provisioning Step 3](https://github.com/jadonk/beagleconnect/blob/master/docs/ProvStep3.PNG?raw=true)
-New streams of self-describing data shows up on the host system using native device drivers.
+New streams of self-describing data show up on the host system using native device drivers.
 
 ## Components
 * Host-side: BeagleConnect board connects a CC1352 to a Beagle or other Linux host over USB to serial
@@ -95,6 +97,16 @@ New streams of self-describing data shows up on the host system using native dev
 * Linux machine
 * 2x [CC1352R Launchpad](http://www.ti.com/tool/launchxl-cc1352r1)
 * [Click BoosterPack 2](https://www.mikroe.com/click-booster-pack-2)
+
+# Technical approach
+![Software Proposition](https://github.com/jadonk/beagleconnect/blob/master/docs/SoftwareProp.PNG?raw=true)
+BeagleConnect uses Greybus and updated Click Boards with identifiers to eliminate the need to add manually configure devices added onto the Linux system.
+
+## High-level
+* For Linux nerds: Think of BeagleConnect as [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) over [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4)-based [Greybus](https://kernel-recipes.org/en/2015/talks/an-introduction-to-greybus/) (instead of Unipro as used by Project Ara), where every BeagleConnect board shows up as new SPI, I2C, UART, PWM, ADC, and GPIO controllers that can now be probed to load drivers for the sensors or whatever is connected to them. (Proof of concept of Greybus over TCP/IP: https://www.youtube.com/watch?v=7H50pv-4YXw)
+* For MCU folks: Think of BeagleConnect as a [Firmata](https://github.com/firmata/protocol)-style firmware load that exposes the interfaces for remote access over a secured wireless network. However, instead of using host software that knows how to speak the Firmata protocol, the Linux kernel speaks the slightly similar Greybus protocol to the MCU and exposes the device generically to users using a Linux kernel driver. Further, the Greybus protocol is spoken over [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) on [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4).
+
+## Software architecture
 
 ## TODO items
 * Linux kernel driver
