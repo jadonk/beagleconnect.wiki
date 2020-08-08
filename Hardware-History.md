@@ -30,10 +30,18 @@ We also started engaging with Seeed studio to pull in components that will be av
   * Accelerometer
 * Programming header is now only via the tag-connect, which work on opposite sides of the board to program the MSP430 and the cc1352r.
 
-# Issues and findings
+## Issues and findings
 
 * TVS diodes were the wrong size, left those off the prototype
 * The programming pin routing to the MSP430 was incorrect. It followed the ARM programming and did not properly connect to the MSP430 style of programming (SBW). 
+* The soldermask around the center pad of the MSP430 was prone to peel up during any amount of rework (which happened often). This caused unintentional shorts between micro pins and the center ground pad.
+* The serial lines were routed to the wrong pins on the MSP430, these only can be used for bootloading, not for actually talking over serial. Those need to change in the next rev.
+* The assigned pins on the cc1352r needed to be shuffled around, as well, due to bootloading requirements on the cc1352r.
+* During testing, we were not able to validate the signal output of the 868/915 MHz radio by communicating between boards using the default Contiki sketch. After amplifying the output of the 868 output, we were able to see that the device is sending packets successfully, so the front end (balun, etc) was verified, though the impedance of the trace could be improved.
+* The initially spec'd MSP430F5500 was too small for code execution, we switched to the F5503 for prototyping. Production will require at least the F5501 part. Larger will give more flexibility in the future, though there will be a cost to doing so.
+* The fuses on board are probably not required in production, especially F801. There is a resettable fuse that goes from the USB 5V rail direct to the 5V output on the Click header. It might make sense to keep that to prodtect the user. 
+* There is not a good way to program the MSP430 from the field, nor bootload the cc1352r. This will need to be fixed in rev C.
+
 
 # Rev A
 
