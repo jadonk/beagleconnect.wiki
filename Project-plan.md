@@ -1,3 +1,5 @@
+See https://github.com/jadonk/beagleconnect/projects/1 for task breakdown
+
 # Deliverables
 ## MSP430 firmware
 - [x] USB-to-UART function for CC1352R debug console
