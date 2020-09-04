@@ -18,7 +18,7 @@ See https://github.com/jadonk/beagleconnect/projects/1 for task breakdown
 - [ ] communications, discovery and enumeration (Chris Friedt)
 - [ ] secure communications (Chris Friedt)
 - [ ] possible integration of more components into Linux kernel
-## Node-RED integration
+## Node-RED integration (Jason Kridner)
 - [ ] IIO source/sink
 - [ ] indicator integration
 ## Host demo support (Jason Kridner)
