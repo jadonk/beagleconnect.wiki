@@ -6,6 +6,25 @@ This will be in reverse chronological order
 
 Rev C is a feature fix rev (see Rev B issues), along with Seeed taking over the layout. They will also focus on  DfM and integration with an enclosure they designed, in preparation for doing high volume production. The design will still be laid out in KiCad.
 
+## Issues and findings
+
+* USB connection seems to only work in a single orientation.
+
+## Features to validate
+
+* ~~USB UART connection over MSP430 to CC1352~~
+* Ability to reset and flash MSP430
+* Ability to reset and flash CC1352
+* Each sensor
+* Battery charger
+* Each LED
+* Each connection on mikroBUS headers
+* 2.4GHz BLE and 802.15.4 communication
+* Sub-1G 802.15.4 communication
+* Reset button
+* User button and ability to enter flash mode
+* TAG-Connect JTAG debug and production flashing
+
 # Rev B
 
 ## Concept
