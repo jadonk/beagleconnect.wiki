@@ -1,1 +1,1 @@
-Moved to https://github.com/jadonk/beagleconnect/blob/master/README.md
+Most items moved to https://github.com/jadonk/beagleconnect
